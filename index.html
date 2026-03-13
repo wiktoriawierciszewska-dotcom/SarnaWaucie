@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CERVIDAE MOTORS — Ekskluzywne Sarny</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8A6A20;
+      --black: #0A0A09;
+      --dark: #111110;
+      --dark2: #1A1A18;
+      --cream: #F5F0E8;
+      --warm-white: #FAF7F2;
+      --text-muted: #888880;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ──────── NOISE OVERLAY ──────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ──────── NAV ──────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 60px;
+      background: linear-gradient(to bottom, rgba(10,10,9,0.95), transparent);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ──────── HERO ──────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 60px 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 65% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 70%, rgba(201,168,76,0.05) 0%, transparent 60%),
+        linear-gradient(160deg, #0e0d0b 0%, #0A0A09 60%, #12100c 100%);
+    }
+
+    .hero-deer-silhouette {
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      width: 52%;
+      max-width: 800px;
+      opacity: 0;
+      animation: fadeSlideUp 1.4s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+    }
+
+    .hero-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.8s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      max-width: 680px;
+      opacity: 0;
+      animation: fadeSlideUp 1s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      margin-top: 32px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      max-width: 400px;
+      line-height: 2;
+      opacity: 0;
+      animation: fadeIn 1s ease 1s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.2s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 48px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.4s, color 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+      z-index: -1;
+    }
+
+    .btn-primary:hover { color: var(--black); }
+    .btn-primary:hover::before { transform: translateX(0); }
+
+    .hero-scroll {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-line {
+      position: absolute;
+      bottom: 0;
+      left: 60px;
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    /* ──────── DIVIDER ──────── */
+    .gold-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+      margin: 0;
+    }
+
+    /* ──────── TICKER ──────── */
+    .ticker {
+      background: var(--dark2);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 30s linear infinite;
+      gap: 0;
+    }
+
+    .ticker-item {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0 40px;
+    }
+
+    .ticker-dot {
+      color: var(--gold-dark);
+      padding: 0 10px;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ──────── SECTION COMMONS ──────── */
+    section { padding: 120px 60px; }
+
+    .section-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold-light); }
+
+    /* ──────── PHILOSOPHY ──────── */
+    .philosophy {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .philosophy-text p {
+      margin-top: 32px;
+      font-size: 0.82rem;
+      line-height: 2.1;
+      color: #b0aa9c;
+      max-width: 520px;
+    }
+
+    .philosophy-text p + p { margin-top: 20px; }
+
+    .philosophy-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .stat-box {
+      background: var(--dark2);
+      padding: 40px 36px;
+      border: 1px solid rgba(201,168,76,0.1);
+      transition: border-color 0.3s;
+    }
+
+    .stat-box:hover { border-color: rgba(201,168,76,0.4); }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      margin-top: 10px;
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ──────── MODELS ──────── */
+    .models { background: var(--black); }
+
+    .models-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+
+    .models-note {
+      font-size: 0.68rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      max-width: 320px;
+      text-align: right;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .model-card {
+      background: var(--dark2);
+      border: 1px solid rgba(201,168,76,0.08);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.4s;
+    }
+
+    .model-card:hover { border-color: rgba(201,168,76,0.35); }
+
+    .model-card-visual {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .model-card-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--dark2), transparent 50%);
+    }
+
+    .model-bg-1 { background: radial-gradient(ellipse at center, #1e1a0e 0%, #0e0d0a 100%); }
+    .model-bg-2 { background: radial-gradient(ellipse at center, #0e1214 0%, #090a0b 100%); }
+    .model-bg-3 { background: radial-gradient(ellipse at center, #140f0e 0%, #0b0a09 100%); }
+
+    .model-emoji {
+      font-size: 7rem;
+      z-index: 1;
+      filter: drop-shadow(0 0 30px rgba(201,168,76,0.3));
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .model-card:hover .model-emoji { transform: scale(1.1) translateY(-6px); }
+
+    .model-body { padding: 32px; }
+
+    .model-tier {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .model-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+    }
+
+    .model-car {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      margin-top: 6px;
+    }
+
+    .model-features {
+      margin-top: 24px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .model-features li {
+      font-size: 0.68rem;
+      color: #968f82;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .model-features li::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold-dark);
+      flex-shrink: 0;
+    }
+
+    .model-price {
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 24px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .price-from { font-size: 0.55rem; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; }
+
+    .price-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+    }
+
+    /* ──────── LIVING CONDITIONS ──────── */
+    .conditions {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conditions::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .conditions-header { margin-bottom: 80px; }
+    .conditions-header .section-title { max-width: 600px; }
+
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .condition-item {
+      background: var(--black);
+      padding: 48px 36px;
+      border: 1px solid rgba(201,168,76,0.06);
+      transition: border-color 0.4s, background 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .condition-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(to right, var(--gold-dark), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .condition-item:hover { border-color: rgba(201,168,76,0.2); }
+    .condition-item:hover::before { transform: scaleX(1); }
+
+    .condition-icon {
+      font-size: 2.4rem;
+      margin-bottom: 24px;
+      display: block;
+      filter: grayscale(0.3);
+    }
+
+    .condition-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .condition-desc {
+      font-size: 0.7rem;
+      line-height: 2;
+      color: #888077;
+    }
+
+    /* ──────── QUOTE ──────── */
+    .testimonial {
+      background: var(--black);
+      text-align: center;
+      padding: 100px 60px;
+    }
+
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      color: var(--gold-dark);
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 40px;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-style: italic;
+      font-weight: 300;
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.5;
+      color: var(--warm-white);
+    }
+
+    .quote-author {
+      margin-top: 48px;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ──────── PROCESS ──────── */
+    .process {
+      background: var(--dark2);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin-top: 72px;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dark), var(--gold-dark), transparent);
+    }
+
+    .process-step { text-align: center; padding: 0 16px; }
+
+    .step-number {
+      width: 44px; height: 44px;
+      border: 1px solid var(--gold-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin: 0 auto 24px;
+      background: var(--dark2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 0.64rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+    }
+
+    /* ──────── PRICING ──────── */
+    .pricing { background: var(--black); }
+
+    .pricing-note {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+      line-height: 1.9;
+      max-width: 480px;
+    }
+
+    .pricing-cards {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 2px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--dark2);
+      border: 1px solid rgba(201,168,76,0.08);
+      padding: 48px 40px;
+      transition: border-color 0.3s;
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(145deg, #1c180e, #151209);
+      border-color: rgba(201,168,76,0.4);
+      position: relative;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 6px 24px;
+      font-weight: 600;
+    }
+
+    .pricing-tier {
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .pricing-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .pricing-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .pricing-currency {
+      font-size: 1.2rem;
+      vertical-align: super;
+      color: var(--gold-dark);
+    }
+
+    .pricing-includes {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pricing-includes li {
+      font-size: 0.68rem;
+      color: #968f82;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .pricing-includes li span.check { color: var(--gold); flex-shrink: 0; }
+
+    .pricing-btn {
+      display: block;
+      text-align: center;
+      margin-top: 40px;
+      padding: 15px;
+      border: 1px solid var(--gold-dark);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    .pricing-card.featured .pricing-btn {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    .pricing-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+    /* ──────── FAQ ──────── */
+    .faq { background: var(--dark); }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 64px;
+    }
+
+    .faq-item {
+      background: var(--black);
+      padding: 40px;
+      border: 1px solid rgba(201,168,76,0.06);
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .faq-item:hover { border-color: rgba(201,168,76,0.2); }
+
+    .faq-q {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: var(--warm-white);
+    }
+
+    .faq-a {
+      font-size: 0.7rem;
+      line-height: 2;
+      color: var(--text-muted);
+    }
+
+    /* ──────── FOOTER ──────── */
+    footer {
+      background: var(--dark2);
+      padding: 80px 60px 40px;
+      border-top: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .footer-desc {
+      margin-top: 20px;
+      font-size: 0.68rem;
+      line-height: 2;
+      color: var(--text-muted);
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-size: 0.58rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-links a {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 40px;
+    }
+
+    .footer-copy { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.1em; }
+
+    .footer-legal {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .footer-legal a {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+
+    /* ──────── KEYFRAMES ──────── */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ──────── SCROLL ANIMATIONS ──────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ──────── CUSTOM SCROLLBAR ──────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Cervidae Motors</div>
+    <ul class="nav-links">
+      <li><a href="#philosophy">Filozofia</a></li>
+      <li><a href="#models">Kolekcja</a></li>
+      <li><a href="#conditions">Warunki</a></li>
+      <li><a href="#pricing">Cennik</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Deer SVG silhouette -->
+    <svg class="hero-deer-silhouette" viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg">
+      <!-- Car body -->
+      <g opacity="0.15" fill="var(--gold)">
+        <rect x="80" y="370" width="560" height="140" rx="20"/>
+        <rect x="160" y="260" width="380" height="130" rx="24"/>
+        <!-- windows -->
+        <rect x="180" y="278" width="150" height="100" rx="10" fill="#0A0A09" opacity="1"/>
+        <rect x="345" y="278" width="170" height="100" rx="10" fill="#0A0A09" opacity="1"/>
+        <!-- wheels -->
+        <circle cx="185" cy="510" r="55" fill="#0A0A09"/>
+        <circle cx="185" cy="510" r="40"/>
+        <circle cx="535" cy="510" r="55" fill="#0A0A09"/>
+        <circle cx="535" cy="510" r="40"/>
+        <!-- headlights -->
+        <rect x="88" y="390" width="30" height="16" rx="4"/>
+        <rect x="600" y="390" width="22" height="16" rx="4"/>
+      </g>
+      <!-- Deer inside car (visible through window) -->
+      <g transform="translate(185, 145)" opacity="0.85">
+        <!-- body -->
+        <ellipse cx="100" cy="180" rx="55" ry="45" fill="#C9A84C" opacity="0.6"/>
+        <!-- neck -->
+        <rect x="90" y="135" width="22" height="50" rx="10" fill="#C9A84C" opacity="0.65"/>
+        <!-- head -->
+        <ellipse cx="101" cy="115" rx="25" ry="22" fill="#C9A84C" opacity="0.7"/>
+        <!-- snout -->
+        <ellipse cx="116" cy="122" rx="12" ry="9" fill="#b8933e" opacity="0.7"/>
+        <!-- eye -->
+        <circle cx="109" cy="110" r="4" fill="#0A0A09"/>
+        <circle cx="110" cy="109" r="1.5" fill="white"/>
+        <!-- ear -->
+        <ellipse cx="88" cy="98" rx="9" ry="15" fill="#C9A84C" opacity="0.7" transform="rotate(-15,88,98)"/>
+        <!-- antlers -->
+        <g stroke="#C9A84C" stroke-width="3" fill="none" opacity="0.8">
+          <path d="M88 96 L72 60 L60 35"/>
+          <path d="M72 60 L58 52"/>
+          <path d="M72 60 L78 44"/>
+          <path d="M95 93 L105 62 L115 38"/>
+          <path d="M105 62 L120 55"/>
+          <path d="M105 62 L110 46"/>
+        </g>
+        <!-- legs sticking up (deer in car = upside down humor) -->
+        <g stroke="#b8933e" stroke-width="5" stroke-linecap="round" opacity="0.5">
+          <line x1="70" y1="215" x2="70" y2="260"/>
+          <line x1="90" y1="222" x2="90" y2="270"/>
+          <line x1="115" y1="222" x2="115" y2="270"/>
+          <line x1="135" y1="215" x2="138" y2="260"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="hero-line"></div>
+    <p class="hero-label">Luksusowa Hodowla Mobilna · Est. 2019</p>
+    <h1 class="hero-title">
+      Sarny<br>
+      <em>premium</em><br>
+      w Twoim garażu
+    </h1>
+    <p class="hero-subtitle">Każda sarna wychowana w warunkach pierwszej klasy. Klimatyzacja, skórzana tapicerka, system nagłośnienia B&O.</p>
+    <div class="hero-cta">
+      <a href="#models" class="btn-primary">Odkryj Kolekcję</a>
+      <span class="hero-scroll">Przewiń w dół</span>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Klimatyzacja Automatyczna</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Podgrzewane Siedzenia</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">System B&O Audio</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Panoramiczny Dach</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Kamera 360°</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Skórzana Tapicerka Nappa</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Ambient Lighting</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Massage Seat Function</span><span class="ticker-dot">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Klimatyzacja Automatyczna</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Podgrzewane Siedzenia</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">System B&O Audio</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Panoramiczny Dach</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Kamera 360°</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Skórzana Tapicerka Nappa</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Ambient Lighting</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Massage Seat Function</span><span class="ticker-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy reveal" id="philosophy">
+    <div class="philosophy-text">
+      <p class="section-label">Nasza Filozofia</p>
+      <h2 class="section-title">Dlaczego nasze<br>sarny są takie <em>drogie?</em></h2>
+      <p>Każda sarna Cervidae Motors spędza całe życie w pojeździe segmentu premium. Nie w oborze, nie w lesie — w starannie dobranym samochodzie z pełnym wyposażeniem. Warunki mieszkaniowe na poziomie pięciogwiazdkowym przekładają się bezpośrednio na jakość i charakter zwierzęcia.</p>
+      <p>Sarna wychowana na podgrzewanych fotelach z masażem, karmiona przy akompaniamencie muzyki klasycznej z 16 głośników, odpoczywa inaczej. Porusza się inaczej. Jest po prostu <em>lepsza</em>.</p>
+    </div>
+    <div class="philosophy-stats">
+      <div class="stat-box reveal">
+        <div class="stat-number">847</div>
+        <div class="stat-label">Zadowolonych klientów</div>
+      </div>
+      <div class="stat-box reveal">
+        <div class="stat-number">12<span style="font-size:1.5rem">lat</span></div>
+        <div class="stat-label">Średnia długość życia</div>
+      </div>
+      <div class="stat-box reveal">
+        <div class="stat-number">3★★★</div>
+        <div class="stat-label">Klasa pojazdu minimum</div>
+      </div>
+      <div class="stat-box reveal">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Wolne od lasu</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section class="models" id="models">
+    <div class="models-header reveal">
+      <div>
+        <p class="section-label">Aktualna Kolekcja</p>
+        <h2 class="section-title">Wybierz <em>swój model</em></h2>
+      </div>
+      <p class="models-note">Każda sarna przypisana jest do konkretnego modelu pojazdu od urodzenia. Samochód jest częścią jej tożsamości.</p>
+    </div>
+
+    <div class="models-grid">
+
+      <div class="model-card reveal">
+        <div class="model-card-visual model-bg-1">
+          <span class="model-emoji">🦌</span>
+        </div>
+        <div class="model-body">
+          <p class="model-tier">Wejście do Kolekcji</p>
+          <h3 class="model-name">La Biche Classique</h3>
+          <p class="model-car">Mercedes-Benz E-Klasse · W213</p>
+          <ul class="model-features">
+            <li>Podgrzewane fotele przednie i tylne</li>
+            <li>Klimatyzacja 4-strefowa Thermotronic</li>
+            <li>System MBUX z 64-kolorowym podświetleniem</li>
+            <li>Karmiona sianem organicznym Demeter</li>
+          </ul>
+          <div class="model-price">
+            <div><div class="price-from">od</div></div>
+            <div class="price-value">28 900 zł</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-card reveal" style="border-color: rgba(201,168,76,0.3);">
+        <div class="model-card-visual model-bg-2">
+          <span class="model-emoji">🦌</span>
+        </div>
+        <div class="model-body">
+          <p class="model-tier" style="color: var(--gold-light);">★ Bestseller</p>
+          <h3 class="model-name">La Grande Cerise</h3>
+          <p class="model-car">BMW 7 Series · G70 · M Sport</p>
+          <ul class="model-features">
+            <li>Fotele masujące Shiatsu z pamięcią</li>
+            <li>System audio Bowers & Wilkins 4D</li>
+            <li>Panoramiczny dach Crystal Glass</li>
+            <li>Dieta molekularna projektowana przez szefa kuchni</li>
+            <li>Certyfikat wellbeing zwierząt Premium Plus</li>
+          </ul>
+          <div class="model-price">
+            <div><div class="price-from">od</div></div>
+            <div class="price-value">67 500 zł</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="model-card reveal">
+        <div class="model-card-visual model-bg-3">
+          <span class="model-emoji">🦌</span>
+        </div>
+        <div class="model-body">
+          <p class="model-tier">Szczyt Kolekcji</p>
+          <h3 class="model-name">Le Cerf Impérial</h3>
+          <p class="model-car">Rolls-Royce Phantom Series II</p>
+          <ul class="model-features">
+            <li>Sufitowa Galeria Gwiazd (1 340 LED)</li>
+            <li>Wełniana wykładzina brytyjska na miarę</li>
+            <li>Prywatny weterynarz on-call 24/7</li>
+            <li>Dedykowany sommelier paszowy</li>
+            <li>Roczna gwarancja temperamentu</li>
+          </ul>
+          <div class="model-price">
+            <div><div class="price-from">od</div></div>
+            <div class="price-value">189 000 zł</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONDITIONS -->
+  <section class="conditions" id="conditions">
+    <div class="conditions-header reveal">
+      <p class="section-label">Warunki Mieszkaniowe</p>
+      <h2 class="section-title">To nie jest zwykły<br><em>samochód.</em> To dom.</h2>
+    </div>
+    <div class="conditions-grid">
+      <div class="condition-item reveal">
+        <span class="condition-icon">🌡️</span>
+        <h3 class="condition-title">Klimat Idealny</h3>
+        <p class="condition-desc">Czterostrefowa klimatyzacja utrzymuje stałą temperaturę 19°C przez cały rok. Żadnych wahań, żadnego dyskomfortu. Sarny Cervidae Motors nigdy nie zmarzły.</p>
+      </div>
+      <div class="condition-item reveal">
+        <span class="condition-icon">🎵</span>
+        <h3 class="condition-title">Muzyka Środowiskowa</h3>
+        <p class="condition-desc">Każda sarna słucha co najmniej 6 godzin muzyki klasycznej dziennie. Mozart, Chopin i Bach kształtują jej charakter od pierwszych dni życia.</p>
+      </div>
+      <div class="condition-item reveal">
+        <span class="condition-icon">💺</span>
+        <h3 class="condition-title">Ergonomia Wypoczynku</h3>
+        <p class="condition-desc">Fotele z funkcją masażu, regulacją lędźwiową i pamięcią pozycji. Nasze sarny śpią na materiale, którego nazwa pochodzi od słowa "miękki".</p>
+      </div>
+      <div class="condition-item reveal">
+        <span class="condition-icon">🌿</span>
+        <h3 class="condition-title">Dieta Gourmet</h3>
+        <p class="condition-desc">Specjalne menu opracowane przez dietetyków dla zwierząt wolnożyjących. Serwowane trzy razy dziennie na podgrzewanej tacy przez schowek centralny.</p>
+      </div>
+      <div class="condition-item reveal">
+        <span class="condition-icon">🔆</span>
+        <h3 class="condition-title">Oświetlenie Ambientowe</h3>
+        <p class="condition-desc">64-kolorowy system podświetlenia naśladuje naturalny cykl dobowy. Wschód słońca o 6:00, zachód o 20:30. Sarna wie, która godzina — nawet w garażu.</p>
+      </div>
+      <div class="condition-item reveal">
+        <span class="condition-icon">📡</span>
+        <h3 class="condition-title">Telemetria Zdrowia</h3>
+        <p class="condition-desc">Wbudowane czujniki biometryczne monitorują tętno, oddech i poziom stresu 24/7. Dane przesyłane bezpośrednio do naszego centrum weterynaryjnego.</p>
+      </div>
+      <div class="condition-item reveal">
+        <span class="condition-icon">🛡️</span>
+        <h3 class="condition-title">Bezpieczeństwo 360°</h3>
+        <p class="condition-desc">Systemy aktywnego bezpieczeństwa chronią sarnę w każdej sytuacji. Poduszki powietrzne, aktywny tempomat i monitoring martwego pola działają również w jej interesie.</p>
+      </div>
+      <div class="condition-item reveal">
+        <span class="condition-icon">✨</span>
+        <h3 class="condition-title">Detailing Premium</h3>
+        <p class="condition-desc">Samochód pielęgnowany tygodniowo przez certyfikowanych specjalistów. Czyste środowisko to zdrowe zwierzę. Woskowanie zewnętrzne wliczone w abonament.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="testimonial">
+    <span class="quote-mark">"</span>
+    <p class="quote-text reveal">Myślałem, że sarna to sarna. Dopiero kiedy zobaczyłem, jak mój Cerf Impérial wychodzi ze schowka po parmezan podany na ciepłej tacy, zrozumiałem różnicę.</p>
+    <p class="quote-author reveal">— Krzysztof W., kolekcjoner saren luksusowych, Warszawa</p>
+  </div>
+
+  <!-- PROCESS -->
+  <section class="process reveal" id="process">
+    <p class="section-label">Jak to działa</p>
+    <h2 class="section-title">Proces <em>nabycia</em></h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">I</div>
+        <h4 class="step-title">Konsultacja</h4>
+        <p class="step-desc">Spotkanie z naszym doradcą. Omawiamy Twoje potrzeby i budżet.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">II</div>
+        <h4 class="step-title">Dobór Modelu</h4>
+        <p class="step-desc">Prezentacja dostępnych saren wraz z historią pojazdu macierzystego.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">III</div>
+        <h4 class="step-title">Inspekcja</h4>
+        <p class="step-desc">Wizyta w naszym showroomie. Poznaj sarnę w jej naturalnym środowisku (BMW).</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">IV</div>
+        <h4 class="step-title">Formalizacja</h4>
+        <p class="step-desc">Podpisanie umowy kupna sarny wraz z transferem pojazdu.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">V</div>
+        <h4 class="step-title">Odbiór</h4>
+        <p class="step-desc">Białe rękawiczki, szampan i kluczyki. Witamy w rodzinie Cervidae.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <p class="section-label reveal">Inwestycja</p>
+    <h2 class="section-title reveal">Transparentny <em>cennik</em></h2>
+    <p class="pricing-note reveal">Cena obejmuje sarnę, pojazd macierzysty oraz 12-miesięczny abonament serwisowy. Możliwość finansowania 0% dla kolekcji premium.</p>
+
+    <div class="pricing-cards">
+
+      <div class="pricing-card reveal">
+        <p class="pricing-tier">Classique</p>
+        <p class="pricing-name">La Biche</p>
+        <div class="pricing-price"><span class="pricing-currency">zł</span>28 900</div>
+        <ul class="pricing-includes">
+          <li><span class="check">◆</span>Sarna hodowlana rasy europejskiej</li>
+          <li><span class="check">◆</span>Mercedes E-Klasse (rocznik 2021–2023)</li>
+          <li><span class="check">◆</span>Roczny przegląd weterynaryjny</li>
+          <li><span class="check">◆</span>Instrukcja obsługi sarny (PL/EN)</li>
+          <li><span class="check">◆</span>Wsparcie telefoniczne pn–pt</li>
+        </ul>
+        <a href="#contact" class="pricing-btn">Zapytaj o dostępność</a>
+      </div>
+
+      <div class="pricing-card featured reveal">
+        <div class="featured-badge">Najpopularniejszy</div>
+        <p class="pricing-tier">Grande</p>
+        <p class="pricing-name">La Grande Cerise</p>
+        <div class="pricing-price"><span class="pricing-currency">zł</span>67 500</div>
+        <ul class="pricing-includes">
+          <li><span class="check">◆</span>Sarna premium z certyfikatem wellbeing</li>
+          <li><span class="check">◆</span>BMW 7 Series G70 M Sport</li>
+          <li><span class="check">◆</span>2 lata opieki weterynaryjnej on-site</li>
+          <li><span class="check">◆</span>Dieta molekularna przez 6 miesięcy</li>
+          <li><span class="check">◆</span>Dedykowany opiekun 7 dni w tygodniu</li>
+          <li><span class="check">◆</span>Ubezpieczenie AC+OC pojazdu</li>
+          <li><span class="check">◆</span>Dostęp do klubu Cervidae Members</li>
+        </ul>
+        <a href="#contact" class="pricing-btn">Zarezerwuj teraz</a>
+      </div>
+
+      <div class="pricing-card reveal">
+        <p class="pricing-tier">Impérial</p>
+        <p class="pricing-name">Le Cerf</p>
+        <div class="pricing-price"><span class="pricing-currency">zł</span>189 000</div>
+        <ul class="pricing-includes">
+          <li><span class="check">◆</span>Sarna rodowodowa z rodowodem FCI</li>
+          <li><span class="check">◆</span>Rolls-Royce Phantom Series II</li>
+          <li><span class="check">◆</span>Weterynarz prywatny on-call 24/7</li>
+          <li><span class="check">◆</span>Sommelier paszowy (wizyty co 2 tyg.)</li>
+          <li><span class="check">◆</span>Dedykowany concierge Cervidae</li>
+          <li><span class="check">◆</span>Dożywotnia gwarancja zachowania</li>
+        </ul>
+        <a href="#contact" class="pricing-btn">Prywatna konsultacja</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <p class="section-label reveal">Pytania i Odpowiedzi</p>
+    <h2 class="section-title reveal">Wszystko, co <em>chciałeś wiedzieć</em></h2>
+
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <p class="faq-q">Czy mogę kupić sarnę bez samochodu?</p>
+        <p class="faq-a">Nie. Sarna i pojazd tworzą nierozerwalną całość. Rozdzielenie ich byłoby jak sprzedaż mieszkania bez ścian — technicznie możliwe, ale całkowicie pozbawione sensu.</p>
+      </div>
+      <div class="faq-item reveal">
+        <p class="faq-q">Jak jeździ się samochodem z sarną w środku?</p>
+        <p class="faq-a">Z gracją i cierpliwością. Sarna preferuje płynną jazdę, unika gwałtownych hamowań i docenia muzykę na umiarkowanym poziomie głośności. System nawigacji oblicza trasy z minimalną liczbą zakrętów.</p>
+      </div>
+      <div class="faq-item reveal">
+        <p class="faq-q">Czy sarny są przyzwyczajone do garażu?</p>
+        <p class="faq-a">Absolutnie. Nasze sarny znają wyłącznie wnętrze pojazdu i ewentualnie podziemny parking. Leśna przestrzeń wywołałaby u nich poważny szok kulturowy i dysonans estetyczny.</p>
+      </div>
+      <div class="faq-item reveal">
+        <p class="faq-q">Co jeśli moja sarna nie lubi Mozarta?</p>
+        <p class="faq-a">Oferujemy dwutygodniowy okres adaptacji muzycznej. Jeśli sarna wyraźnie preferuje Vivaldiego lub Schuberta, nasz specjalista dokona korekty playlisty bez dodatkowych kosztów.</p>
+      </div>
+      <div class="faq-item reveal">
+        <p class="faq-q">Czy istnieje możliwość zamiany pojazdu na nowszy model?</p>
+        <p class="faq-a">Tak, program Cervidae Upgrade pozwala na wymianę pojazdu co 3 lata. Koszt transferu sarny do nowego środowiska pokrywa nasz team relokacyjny. Cała operacja trwa mniej niż 4 godziny.</p>
+      </div>
+      <div class="faq-item reveal">
+        <p class="faq-q">Jak wytłumaczyć sąsiadom sarnę w moim Rolls-Royce?</p>
+        <p class="faq-a">Prosimy tego nie tłumaczyć. Posiadanie sarny Cervidae to wystarczające wytłumaczenie samo w sobie. Dołączamy elegancką tabliczkę na deskę rozdzielczą z naszym logo.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Cervidae Motors</div>
+        <p class="footer-desc">Pionier w dziedzinie luksusowej hodowli mobilnej. Sarny zasługują na więcej niż las. Oferujemy im Mercedes, BMW i Rolls-Royce.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Kolekcja</p>
+        <ul class="footer-links">
+          <li><a href="#models">La Biche Classique</a></li>
+          <li><a href="#models">La Grande Cerise</a></li>
+          <li><a href="#models">Le Cerf Impérial</a></li>
+          <li><a href="#">Zamówienia Specjalne</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Firma</p>
+        <ul class="footer-links">
+          <li><a href="#">O Nas</a></li>
+          <li><a href="#">Certyfikaty</a></li>
+          <li><a href="#">Prasa</a></li>
+          <li><a href="#">Kariera</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Kontakt</p>
+        <ul class="footer-links">
+          <li><a href="mailto:sarny@cervidaemotors.pl">sarny@cervidaemotors.pl</a></li>
+          <li><a href="#">+48 22 CERVIDAE</a></li>
+          <li><a href="#">Showroom, Warszawa</a></li>
+          <li><a href="#">ul. Leśna 0, Mokotów</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Cervidae Motors Sp. z o.o. Wszelkie prawa zastrzeżone. Żadna sarna nie ucierpiała przy tworzeniu tej strony.</p>
+      <ul class="footer-legal">
+        <li><a href="#">Polityka Prywatności</a></li>
+        <li><a href="#">Regulamin</a></li>
+        <li><a href="#">Dobrostan Zwierząt</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Staggered children reveal
+    document.querySelectorAll('.conditions-grid, .models-grid, .pricing-cards, .philosophy-stats, .faq-grid').forEach(grid => {
+      grid.querySelectorAll('.reveal').forEach((el, i) => {
+        el.style.transitionDelay = `${i * 0.08}s`;
+      });
+    });
+  </script>
+</body>
+</html>
